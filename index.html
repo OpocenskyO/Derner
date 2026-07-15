@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Čunčí huba – U Dernerů | Hospoda v srdci Brd</title>
+<meta name="description" content="Rodinná hospoda v Kytíně v srdci Brd. Grilované speciality, poctivá česká kuchyně, domácí koláče. Otevřeno St–Ne 10–20 h.">
+<meta name="color-scheme" content="light only">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wood-dark:#241A13;
+    --wood-mid:#3C2A1C;
+    --paper:#F6EFDE;
+    --paper-2:#EEE3C9;
+    --brick:#A23E29;
+    --brick-dark:#7E2E1D;
+    --brdy-green:#445938;
+    --brass:#C79A4B;
+    --brass-light:#E3C179;
+    --ink:#241A12;
+    --ink-soft:#453423;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; background:var(--paper);}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    color-scheme:light;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--ink);
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    color:var(--brick);
+  }
+
+  /* ---------- Stamp badge (signature element) ---------- */
+  .stamp{
+    --size:120px;
+    width:var(--size); height:var(--size);
+    border-radius:50%;
+    border:2.5px solid currentColor;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    flex-shrink:0;
+  }
+  .stamp::before{
+    content:"";
+    position:absolute; inset:8px;
+    border:1px solid currentColor;
+    border-radius:50%;
+    opacity:.55;
+  }
+  .stamp svg{ width:46%; height:46%; }
+  .stamp-text{
+    position:absolute; inset:0;
+    animation:none;
+  }
+  .stamp-text svg{ width:100%; height:100%; }
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:sticky; top:0; z-index:40;
+    background:rgba(36,26,19,.98);
+    border-bottom:1px solid rgba(199,154,75,.25);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px;
+    max-width:1080px; margin:0 auto;
+  }
+  .nav-brand{
+    display:flex; align-items:center; gap:12px;
+    color:var(--paper);
+    text-decoration:none;
+  }
+  .nav-brand .stamp{ --size:42px; color:var(--brass); }
+  .nav-brand .name{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:.01em;
+    line-height:1.1;
+  }
+  .nav-brand .name small{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:.62rem;
+    letter-spacing:.12em;
+    color:var(--brass);
+    font-weight:400;
+    margin-top:2px;
+  }
+  nav.links{
+    display:flex; gap:30px; align-items:center;
+    font-size:.92rem;
+    color:var(--paper);
+  }
+  nav.links a{ text-decoration:none; opacity:.85; transition:opacity .2s; }
+  nav.links a:hover{ opacity:1; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    font-family:'Space Mono', monospace;
+    font-size:.78rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-brick{ background:var(--brick); color:var(--paper); }
+  .btn-brick:hover{ background:var(--brick-dark); }
+  .btn-line{ border-color:var(--brass); color:var(--paper); }
+  .btn-line:hover{ background:rgba(199,154,75,.12); }
+  .navToggle{ display:none; background:none; border:none; color:var(--paper); font-size:1.6rem; cursor:pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(199,154,75,.10), transparent 55%),
+      repeating-linear-gradient(100deg, #2A1E15 0px, #2A1E15 2px, #251A12 2px, #251A12 60px),
+      var(--wood-dark);
+    color:var(--paper);
+    padding:90px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{ display:grid; grid-template-columns:1.2fr .8fr; gap:50px; align-items:center; }
+  .rating-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(246,239,222,.08);
+    border:1px solid rgba(199,154,75,.35);
+    padding:7px 14px;
+    border-radius:999px;
+    font-family:'Space Mono', monospace;
+    font-size:.76rem;
+    color:var(--paper);
+    margin-bottom:26px;
+  }
+  .rating-chip b{ color:var(--brass); }
+  .hero h1{
+    font-size:clamp(3rem, 7vw, 5.4rem);
+    line-height:.92;
+    color:var(--paper);
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:600;
+    color:var(--brass);
+    display:block;
+    font-size:.42em;
+    margin-top:10px;
+  }
+  .hero p.lede{
+    margin-top:24px;
+    max-width:36ch;
+    color:#D9CDB8;
+    font-size:1.08rem;
+  }
+  .hero .ctas{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .hero-side{
+    display:flex; flex-direction:column; align-items:center; gap:18px;
+    color:var(--brass);
+  }
+  .hero-side .stamp{ --size:190px; }
+  .hero-side .stamp-caption{
+    font-family:'Space Mono', monospace;
+    font-size:.7rem;
+    letter-spacing:.1em;
+    color:#B8A88A;
+    text-align:center;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Section basics ---------- */
+  section{ padding:86px 0; background:var(--paper); }
+  section.alt{ background:var(--paper-2); }
+  .section-head{ max-width:640px; margin-bottom:46px; }
+  .section-head h2{ font-size:clamp(2rem,4vw,2.7rem); margin-top:10px; }
+  .divider{
+    display:flex; align-items:center; gap:14px;
+    margin:70px 0;
+    color:var(--brick-dark);
+  }
+  .divider .stamp{ --size:34px; }
+  .divider .line{ flex:1; height:1px; background:linear-gradient(90deg, var(--brick-dark), transparent); opacity:.7; }
+
+  /* ---------- O nas ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+  .about-grid p{ color:var(--ink-soft); margin-top:16px; }
+  .tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .tag{
+    font-family:'Space Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.05em;
+    padding:8px 14px;
+    border:1px solid var(--brdy-green);
+    color:var(--brdy-green);
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .about-figure{
+    background:var(--wood-mid);
+    color:var(--paper);
+    padding:40px;
+    border-radius:var(--radius);
+    position:relative;
+  }
+  .about-figure .stamp{ --size:80px; color:var(--brass-light); margin-bottom:24px; }
+  .about-figure blockquote{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.4rem;
+    line-height:1.35;
+    margin:0;
+  }
+  .about-figure cite{
+    display:block;
+    margin-top:18px;
+    font-family:'Space Mono', monospace;
+    font-style:normal;
+    font-size:.72rem;
+    color:var(--brass-light);
+    letter-spacing:.06em;
+  }
+
+  /* ---------- Denni menu (chalkboard) ---------- */
+  .board{
+    background:var(--wood-dark);
+    color:var(--paper);
+    border-radius:var(--radius);
+    padding:46px 46px 38px;
+    position:relative;
+    box-shadow:0 30px 60px -30px rgba(36,26,19,.5);
+  }
+  .board::before{
+    content:"";
+    position:absolute; inset:14px;
+    border:1px dashed rgba(199,154,75,.35);
+    pointer-events:none;
+  }
+  .board-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:26px; flex-wrap:wrap; gap:10px;}
+  .board-head h3{ font-size:1.5rem; color:var(--brass); }
+  .board-head .date{ font-family:'Space Mono', monospace; font-size:.76rem; color:#B8A88A; }
+  .menu-list{ list-style:none; margin:0; padding:0; }
+  .menu-list li{
+    display:flex; align-items:baseline; gap:10px;
+    padding:13px 0;
+    border-bottom:1px solid rgba(246,239,222,.12);
+  }
+  .menu-list li:last-child{ border-bottom:none; }
+  .menu-list .item-name{ flex-shrink:0; max-width:70%; }
+  .menu-list .item-leader{ flex:1; border-bottom:1px dotted rgba(246,239,222,.3); transform:translateY(-4px);}
+  .menu-list .item-price{ font-family:'Space Mono', monospace; color:var(--brass); flex-shrink:0; }
+  .board-note{
+    margin-top:24px;
+    font-size:.85rem;
+    color:#B8A88A;
+  }
+  .board-note a{ color:var(--brass); text-decoration:underline; }
+
+  /* ---------- Stala nabidka ---------- */
+  .dish-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--ink-soft); border:1px solid var(--ink-soft); }
+  .dish{
+    background:var(--paper);
+    padding:26px 30px;
+    display:flex; justify-content:space-between; gap:18px; align-items:baseline;
+  }
+  .dish h4{ font-family:'Fraunces', serif; font-weight:600; font-size:1.06rem; margin:0; }
+  .dish .desc{ color:var(--ink-soft); font-size:.88rem; margin-top:4px; }
+  .dish .price{ font-family:'Space Mono', monospace; color:var(--brick); white-space:nowrap; font-weight:700; }
+
+  /* ---------- Hosts / social proof ---------- */
+  .proof-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .proof-card{
+    background:var(--paper);
+    border:1px solid rgba(90,74,56,.18);
+    padding:30px 26px;
+    border-radius:var(--radius);
+  }
+  .proof-card .num{ font-family:'Fraunces', serif; font-weight:900; font-size:2.3rem; color:var(--brick); }
+  .proof-card .label{ font-family:'Space Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin-top:6px; }
+  .proof-note{ margin-top:36px; color:var(--ink-soft); max-width:64ch; }
+
+  /* ---------- Kontakt ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid rgba(90,74,56,.18); }
+  .contact-info{ padding:46px; background:var(--paper); }
+  .contact-info h3{ font-size:1.6rem; margin-bottom:22px; }
+  .info-row{ display:flex; gap:16px; padding:16px 0; border-top:1px solid rgba(90,74,56,.14); }
+  .info-row:first-of-type{ border-top:none; }
+  .info-row .k{ font-family:'Space Mono', monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--brick); width:120px; flex-shrink:0; }
+  .info-row .v{ color:var(--ink); }
+  .info-row .v a{ text-decoration:underline; }
+  .map-embed{ min-height:340px; filter:sepia(12%) saturate(85%); }
+  .map-embed iframe{ width:100%; height:100%; border:0; min-height:340px; display:block; }
+  .contact-ctas{ display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+
+  .qr-card{
+    display:flex; align-items:center; justify-content:space-between; gap:30px;
+    background:var(--wood-dark); color:var(--paper);
+    border:1px solid rgba(199,154,75,.3); border-top:none;
+    padding:34px 46px;
+    flex-wrap:wrap;
+  }
+  .qr-text h3{ color:var(--paper); font-size:1.35rem; margin:6px 0 10px; }
+  .qr-text p{ color:#C9BBA2; max-width:40ch; margin:0 0 18px; font-size:.92rem; }
+  .qr-card canvas{ background:#fff; padding:10px; border-radius:4px; flex-shrink:0; }
+
+  @media print{
+    body *{ visibility:hidden; }
+    #qrCard, #qrCard *{ visibility:visible; }
+    #qrCard{
+      position:fixed; inset:0; margin:auto; width:340px; height:auto;
+      flex-direction:column; text-align:center; background:#fff; color:var(--ink);
+      border:2px solid var(--ink); padding:30px;
+    }
+    #qrCard .qr-text p, #qrPrintBtn{ display:none; }
+    .qr-card canvas{ margin:0 auto; }
+  }
+
+  footer{
+    background:var(--wood-dark);
+    color:#B8A88A;
+    padding:44px 0 30px;
+    font-size:.85rem;
+  }
+  .foot-grid{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .foot-brand{ display:flex; align-items:center; gap:12px; color:var(--paper); }
+  .foot-brand .stamp{ --size:36px; color:var(--brass); }
+  footer a{ color:var(--brass); text-decoration:none; }
+
+  @media (max-width: 880px){
+    .nav{padding:14px 20px;}
+    nav.links{
+      position:fixed; inset:64px 0 0 0; background:var(--wood-dark);
+      flex-direction:column; padding:34px 30px; gap:22px;
+      transform:translateX(100%); transition:transform .25s ease;
+      font-size:1.1rem;
+      z-index:50;
+    }
+    nav.links.open{ transform:translateX(0); }
+    .navToggle{ display:block; }
+    .hero .wrap{ grid-template-columns:1fr; text-align:left; }
+    .hero-side{ align-items:flex-start; }
+    .about-grid{ grid-template-columns:1fr; }
+    .dish-grid{ grid-template-columns:1fr; }
+    .proof-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .wrap{ padding:0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a href="#top" class="nav-brand">
+      <span class="stamp">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><path d="M50 30c-12 0-20 8-20 18 0 6 3 10 3 10s-4 2-4 6c0 3 2 5 5 5 2 0 4-1 5-3 3 2 7 3 11 3s8-1 11-3c1 2 3 3 5 3 3 0 5-2 5-5 0-4-4-6-4-6s3-4 3-10c0-10-8-18-20-18z"/><circle cx="42" cy="45" r="2.5" fill="currentColor" stroke="none"/><circle cx="58" cy="45" r="2.5" fill="currentColor" stroke="none"/><ellipse cx="50" cy="54" rx="6" ry="4"/></svg>
+      </span>
+      <span class="name">Čunčí huba<small>U DERNERŮ · KYTÍN</small></span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#o-nas">O nás</a>
+      <a href="#menu">Menu</a>
+      <a href="#hoste">Hosté</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="tel:+420602683733" class="btn btn-brick">Volat</a>
+    </nav>
+    <button class="navToggle" id="navToggle" aria-label="Otevřít menu">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="rating-chip">★ <b>4,7 / 5</b> &nbsp;·&nbsp; 700+ recenzí na Googlu</div>
+      <h1>ČUNČÍ HUBA<em>hospoda U Dernerů</em></h1>
+      <p class="lede">Rodinná hospoda v srdci Brd. Grilované speciality, poctivé porce a domácí koláče ještě teplé z trouby — kousek od Trans-brdské cyklotrasy.</p>
+      <div class="ctas">
+        <a href="tel:+420602683733" class="btn btn-brick" id="callBtnHero">Zavolat 602 683 733</a>
+        <a href="https://maps.app.goo.gl/oVE9YGaPaZ58MPQUA" target="_blank" rel="noopener" class="btn btn-line">Naplánovat trasu</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <span class="stamp">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M50 28c-13 0-22 9-22 20 0 6 3 11 3 11s-4 2-4 6c0 3 2 5 5 5 3 0 5-1 6-3 3 2 7 3 12 3s9-1 12-3c1 2 3 3 6 3 3 0 5-2 5-5 0-4-4-6-4-6s3-5 3-11c0-11-9-20-22-20z"/><circle cx="41" cy="44" r="2.5" fill="currentColor" stroke="none"/><circle cx="59" cy="44" r="2.5" fill="currentColor" stroke="none"/><ellipse cx="50" cy="54" rx="7" ry="4.5"/></svg>
+      </span>
+      <span class="stamp-caption">Kytín · Brdy · od 2005</span>
+    </div>
+  </div>
+</section>
+
+<section id="o-nas">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow">O nás</div>
+        <h2>Hospoda, kam se jezdí kvůli jídlu — a zůstává se kvůli atmosféře.</h2>
+        <p>Vaříme poctivě, po domácku a s grilem, který jede skoro pořád. Selská bramboračka, řízek s bramborovým salátem jako od babičky, žebra i steaky — a k tomu zastávka na venkovním posezení uprostřed brdských lesů.</p>
+        <p>Jsme oblíbenou zastávkou turistů, cyklistů i místních — v obci vaříme jako jedni z mála i o víkendu. Vítáni jsou u nás i psi.</p>
+        <div class="tags">
+          <span class="tag">Grilované speciality</span>
+          <span class="tag">Domácí koláče</span>
+          <span class="tag">Venkovní posezení</span>
+          <span class="tag">Psi vítáni</span>
+        </div>
+      </div>
+      <div class="about-figure">
+        <span class="stamp">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><path d="M50 30c-12 0-20 8-20 18 0 6 3 10 3 10s-4 2-4 6c0 3 2 5 5 5 2 0 4-1 5-3 3 2 7 3 11 3s8-1 11-3c1 2 3 3 5 3 3 0 5-2 5-5 0-4-4-6-4-6s3-4 3-10c0-10-8-18-20-18z"/><circle cx="42" cy="45" r="2.5" fill="currentColor" stroke="none"/><circle cx="58" cy="45" r="2.5" fill="currentColor" stroke="none"/><ellipse cx="50" cy="54" rx="6" ry="4"/></svg>
+        </span>
+        <blockquote>„Hosté si nejčastěji pochvalují poctivý řízek s bramborovým salátem a domácí koláče — prý bývají ještě teplé z trouby.“</blockquote>
+        <cite>— podle hodnocení hostů na Google Maps</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Kuchyně</div>
+      <h2>Co se u nás vaří</h2>
+    </div>
+
+    <div class="board">
+      <div class="board-head">
+        <h3>Dnešní oběd</h3>
+        <span class="date mono" id="dailyMenuDate">ukázka denní nabídky</span>
+      </div>
+      <ul class="menu-list mono" id="dailyMenuList">
+        <li><span class="item-name">Selská bramboračka</span><span class="item-leader"></span><span class="item-price">45 Kč</span></li>
+        <li><span class="item-name">Vepřová kotleta na grilu s BBQ omáčkou a pečenými bramborami</span><span class="item-leader"></span><span class="item-price">199 Kč</span></li>
+        <li><span class="item-name">Řízek s bramborovým salátem</span><span class="item-leader"></span><span class="item-price">230 Kč</span></li>
+        <li><span class="item-name">Marinovaná žebra z grilu s hořčicí, zelným salátem a chlebem</span><span class="item-leader"></span><span class="item-price">290 Kč</span></li>
+        <li><span class="item-name">Caesar salát s kuřecím masem, slaninou, parmazánem a bylinkovým toastem</span><span class="item-leader"></span><span class="item-price">240 Kč</span></li>
+        <li><span class="item-name">Kachní prso s teriyaki omáčkou a domácími bramborovými krokety</span><span class="item-leader"></span><span class="item-price">390 Kč</span></li>
+        <li><span class="item-name">Grilovaný hermelín v parmské šunce s míchaným salátem</span><span class="item-leader"></span><span class="item-price">210 Kč</span></li>
+      </ul>
+      <p class="board-note" id="dailyMenuNote">Denní menu se mění den ode dne — aktuální nabídku sledujte na <a href="https://www.facebook.com/share/195ArhGfsu/" target="_blank" rel="noopener">Facebooku</a>.</p>
+    </div>
+
+    <div class="divider"><span class="stamp"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5"><circle cx="50" cy="50" r="4" fill="currentColor" stroke="none"/></svg></span><span class="line"></span></div>
+
+    <div class="section-head">
+      <div class="eyebrow">Stálá nabídka</div>
+      <h2>Klasika, na kterou se dá spolehnout</h2>
+    </div>
+    <div class="dish-grid" id="dishGrid">
+      <div class="dish"><div><h4>Ciabáta s trhaným hovězím</h4><div class="desc">cibulové chutney, sýr, nakládaná zelenina</div></div><div class="price">230 Kč</div></div>
+      <div class="dish"><div><h4>Filírovaná panenka</h4><div class="desc">gratinovaný brambor, pepřová omáčka</div></div><div class="price">290 Kč</div></div>
+      <div class="dish"><div><h4>Grilovaný hermelín</h4><div class="desc">parmská šunka, míchaný salát, bylinkový toast</div></div><div class="price">210 Kč</div></div>
+      <div class="dish"><div><h4>Marinovaná žebra</h4><div class="desc">hořčice, zelný salát, chléb</div></div><div class="price">290 Kč</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="hoste">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Hosté</div>
+      <h2>Proč se sem lidé vrací</h2>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card"><div class="num">4,7</div><div class="label">Hodnocení Google · 700+ recenzí</div></div>
+      <div class="proof-card"><div class="num">100 %</div><div class="label">Doporučení na Facebooku</div></div>
+      <div class="proof-card"><div class="num">900+</div><div class="label">Sledujících na Facebooku</div></div>
+    </div>
+    <p class="proof-note">Podle hodnocení hostů je hospoda oblíbenou zastávkou pro cyklisty i turisty na výletech po Brdech — chválí si přátelskou obsluhu, poctivé porce za rozumné ceny a to, že u nás vaříme i o víkendech, kdy je jinde v okolí zavřeno.</p>
+  </div>
+</section>
+
+<section class="alt" id="kontakt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Kontakt</div>
+      <h2>Najdete nás v Kytíně</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 id="infoAddressHeading">Na Rovinách 138, Kytín</h3>
+        <div class="info-row"><div class="k">Adresa</div><div class="v" id="infoAddressValue">Na Rovinách 138, Kytín, 252 10</div></div>
+        <div class="info-row"><div class="k">Telefon</div><div class="v"><a href="tel:+420602683733" id="infoPhoneLink">602 683 733</a></div></div>
+        <div class="info-row"><div class="k">Otevřeno</div><div class="v" id="infoHours">Středa – Neděle, 10:00 – 20:00<br>Pondělí, úterý zavřeno</div></div>
+        <div class="info-row"><div class="k">Facebook</div><div class="v"><a href="https://www.facebook.com/share/195ArhGfsu/" target="_blank" rel="noopener" id="infoFacebookLink">Na Čunčí U Dernerů</a></div></div>
+        <div class="info-row"><div class="k">Recenze</div><div class="v"><a href="https://maps.app.goo.gl/oVE9YGaPaZ58MPQUA" target="_blank" rel="noopener">Napsat recenzi na Google</a></div></div>
+        <div class="contact-ctas">
+          <a href="tel:+420602683733" class="btn btn-brick" id="callBtnContact">Zavolat</a>
+          <a href="https://wa.me/420602683733" target="_blank" rel="noopener" class="btn" style="border:1.5px solid #3FA043; color:#3FA043;" id="whatsappBtn">WhatsApp</a>
+          <a href="https://maps.app.goo.gl/oVE9YGaPaZ58MPQUA" target="_blank" rel="noopener" class="btn" style="border:1.5px solid var(--brick); color:var(--brick);">Trasa v mapách</a>
+        </div>
+      </div>
+      <div class="map-embed">
+        <iframe loading="lazy" src="https://www.google.com/maps?q=Na+Rovin%C3%A1ch+138,+Kyt%C3%ADn,+252+10&output=embed" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="qr-card" id="qrCard">
+      <div class="qr-text">
+        <div class="eyebrow">Pro stůl</div>
+        <h3>QR kód na menu</h3>
+        <p>Nalepte na stůl nebo vývěsku — hosté se naskenováním dostanou rovnou na jídelníček.</p>
+        <button class="btn btn-brick" id="qrPrintBtn" type="button">Vytisknout štítek</button>
+      </div>
+      <canvas id="qrCanvas" width="160" height="160"></canvas>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="stamp"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><path d="M50 30c-12 0-20 8-20 18 0 6 3 10 3 10s-4 2-4 6c0 3 2 5 5 5 2 0 4-1 5-3 3 2 7 3 11 3s8-1 11-3c1 2 3 3 5 3 3 0 5-2 5-5 0-4-4-6-4-6s3-4 3-10c0-10-8-18-20-18z"/><circle cx="42" cy="45" r="2.5" fill="currentColor" stroke="none"/><circle cx="58" cy="45" r="2.5" fill="currentColor" stroke="none"/><ellipse cx="50" cy="54" rx="6" ry="4"/></svg></span>
+      <span>Čunčí huba – U Dernerů</span>
+    </div>
+    <div>Rodinná hospoda v Kytíně · <a href="tel:+420602683733" id="footerPhone">602 683 733</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script>
+  // QR kód vždy vede na aktuální adresu webu + sekci #menu
+  const qrTargetUrl = window.location.href.split('#')[0] + '#menu';
+  new QRious({
+    element: document.getElementById('qrCanvas'),
+    value: qrTargetUrl,
+    size: 160,
+    background: '#ffffff',
+    foreground: '#241A12'
+  });
+  document.getElementById('qrPrintBtn').addEventListener('click', () => window.print());
+</script>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+<!-- ====================================================================
+     NAPOJENÍ NA GOOGLE SHEETS
+     Sem kamarád nahraje ID svého Google Sheetu a čísla (gid) jednotlivých
+     záložek. Návod krok za krokem je v samostatném souboru navod-jidelnicek.
+     Dokud SHEET_ID zůstane prázdné, web normálně zobrazuje pevný text výše.
+==================================================================== -->
+<script>
+  const SHEETS_CONFIG = {
+    SHEET_ID: "",       // např. "1AbCдEfGhIjKlMnOpQrStUvWxYz1234567890"
+    GID_DENNI_MENU: "0",
+    GID_STALA_NABIDKA: "",
+    GID_INFO: ""
+  };
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script>
+(function(){
+  const { SHEET_ID, GID_DENNI_MENU, GID_STALA_NABIDKA, GID_INFO } = SHEETS_CONFIG;
+  if (!SHEET_ID) return; // sheet zatím nenastaven -> necháme pevný text v HTML
+
+  function csvUrl(gid){
+    return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${gid}`;
+  }
+
+  function loadSheet(gid, onRows){
+    if (gid === "" || gid === undefined) return;
+    Papa.parse(csvUrl(gid), {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      transformHeader: (h) => h.trim(),
+      transform: (v) => typeof v === 'string' ? v.trim() : v,
+      complete: (res) => onRows(res.data.filter(row => Object.values(row).some(v => v))),
+      error: (err) => console.warn("Nepodařilo se načíst list", gid, err)
+    });
+  }
+
+  // --- Dnešní oběd ---
+  loadSheet(GID_DENNI_MENU, (rows) => {
+    const list = document.getElementById('dailyMenuList');
+    rows = rows.filter(r => r.Polozka);
+    if (!list || !rows.length) return;
+    list.innerHTML = rows.map(r => `
+      <li>
+        <span class="item-name">${r.Polozka || ''}</span>
+        <span class="item-leader"></span>
+        <span class="item-price">${r.Cena || ''}</span>
+      </li>`).join('');
+    const dateEl = document.getElementById('dailyMenuDate');
+    if (dateEl && rows[0] && rows[0].Datum) dateEl.textContent = rows[0].Datum;
+  });
+
+  // --- Stálá nabídka ---
+  loadSheet(GID_STALA_NABIDKA, (rows) => {
+    const grid = document.getElementById('dishGrid');
+    rows = rows.filter(r => r.Nazev);
+    if (!grid || !rows.length) return;
+    grid.innerHTML = rows.map(r => `
+      <div class="dish">
+        <div>
+          <h4>${r.Nazev || ''}</h4>
+          <div class="desc">${r.Popis || ''}</div>
+        </div>
+        <div class="price">${r.Cena || ''}</div>
+      </div>`).join('');
+  });
+
+  // --- Info (telefon, adresa, otevírací doba, facebook) ---
+  loadSheet(GID_INFO, (rows) => {
+    if (!rows.length) return;
+    const info = {};
+    rows.forEach(r => { if (r.Klic) info[r.Klic.toLowerCase()] = r.Hodnota; });
+
+    if (info.telefon) {
+      const cislo = info.telefon.trim();
+      const telHref = 'tel:+420' + cislo.replace(/\s+/g, '');
+      const waHref = 'https://wa.me/420' + cislo.replace(/\s+/g, '');
+      ['callBtnHero', 'callBtnContact', 'infoPhoneLink', 'footerPhone'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.href = telHref;
+        if (id === 'callBtnHero') el.textContent = 'Zavolat ' + cislo;
+        else if (id !== 'callBtnContact') el.textContent = cislo;
+      });
+      const wa = document.getElementById('whatsappBtn');
+      if (wa) wa.href = waHref;
+    }
+    if (info.adresa) {
+      const a1 = document.getElementById('infoAddressHeading');
+      const a2 = document.getElementById('infoAddressValue');
+      if (a1) a1.textContent = info.adresa;
+      if (a2) a2.textContent = info.adresa;
+    }
+    if (info.oteviraci_doba) {
+      const h = document.getElementById('infoHours');
+      if (h) h.innerHTML = info.oteviraci_doba;
+    }
+    if (info.facebook) {
+      const f = document.getElementById('infoFacebookLink');
+      if (f) f.href = info.facebook;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
